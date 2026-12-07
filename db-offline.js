@@ -1,5 +1,5 @@
-// IndexedDB queue for deposit drafts captured while offline. Drafts are NOT confirmed deposits:
-// they never touch wallet balances until the server accepts them via approve_waste_deposit.
+// Antrean IndexedDB untuk draf setoran saat offline. Draf BUKAN setoran sah: tidak menyentuh saldo
+// sampai server menerimanya lewat approve_multi_item_deposit (kunci idempotensi mencegah duplikat).
 const DB_NAME = 'ecoverse-offline';
 const STORE = 'deposits';
 
@@ -23,10 +23,11 @@ async function tx(mode, fn) {
   });
 }
 
-// draft must contain: idempotency_key (client UUID), user_id, organization_id, customer_id, facility_id,
-// warehouse_id, material_id, gross, tare (+ optional display names)
+// Draf: idempotency_key, user_id, organization_id, customer_id, facility_id, warehouse_id, tier_code,
+// pickup_id (opsional), items: [{material_id, gross, tare, material_name}]
 export async function enqueueOfflineDeposit(draft) {
   if (!draft || !draft.idempotency_key) throw new Error('Draft membutuhkan idempotency_key.');
+  if (!Array.isArray(draft.items) && !draft.material_id) throw new Error('Draft membutuhkan minimal satu item.');
   const rec = { ...draft, status: 'pending_sync', created_at: new Date().toISOString(), last_error: null };
   await tx('readwrite', (s) => s.put(rec));
   return rec;
@@ -39,4 +40,15 @@ export async function markSyncError(key, message) {
   if (!rec) return;
   rec.status = 'sync_error'; rec.last_error = String(message).slice(0, 300);
   await tx('readwrite', (s) => s.put(rec));
+}
+
+// Draf lama (satu material) tetap bisa disinkronkan: dibungkus menjadi keranjang berisi 1 item.
+export function draftToRpcArgs(d) {
+  const items = Array.isArray(d.items) && d.items.length
+    ? d.items : [{ material_id: d.material_id, gross: d.gross, tare: d.tare }];
+  return {
+    p_customer_id: d.customer_id, p_facility_id: d.facility_id, p_warehouse_id: d.warehouse_id,
+    p_items: items.map((i) => ({ material_id: i.material_id, gross: i.gross, tare: i.tare || 0 })),
+    p_tier_code: d.tier_code || 'standar', p_pickup_id: d.pickup_id || null, p_idempotency_key: d.idempotency_key
+  };
 }
