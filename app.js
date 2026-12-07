@@ -2,7 +2,7 @@ import { CONFIG, ROLE_LABELS } from './config.js';
 import { supabase, configError } from './supabase.js';
 import { $, $$, esc, toast, friendlyError, isNetworkError } from './utils.js';
 import { state, initRouter, renderRoute, filterMenu, defaultRoute, currentRoute, canAccess } from './router.js';
-import { getOfflineDeposits, removeOfflineDeposit, markSyncError } from './db-offline.js';
+import { getOfflineDeposits, removeOfflineDeposit, markSyncError, draftToRpcArgs } from './db-offline.js';
 
 let routerStarted = false;
 let syncing = false;
