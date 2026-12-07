@@ -1,8 +1,8 @@
 // ECOVERSE central configuration.
 // Fill in your Supabase project values. Use ONLY the anon/public key here — never the service_role key.
 export const CONFIG = {
-  SUPABASE_URL: 'https://YOUR-PROJECT-REF.supabase.co',
-  SUPABASE_ANON_KEY: 'YOUR-SUPABASE-ANON-KEY',
+  SUPABASE_URL: 'https://znlrhdroaguxkxeqjzrf.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpubHJoZHJvYWd1eGt4ZXFqenJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjYxODcsImV4cCI6MjExMjI0MjE4N30.UuZ0FatlrN_v_yjSDQtWcDRdM4qdGNqrPTeUeCzl_xU',
   CURRENCY: 'IDR',
   LOCALE: 'id-ID',
   TIMEZONE: 'Asia/Jakarta',
