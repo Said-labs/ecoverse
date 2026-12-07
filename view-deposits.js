@@ -2,7 +2,7 @@
 import { supabase } from './supabase.js';
 import { $, esc, uuid, toast, openModal, closeModal, formatIDR, formatKg, formatDateTime, friendlyError, isNetworkError, optionsHtml, badge, tableHtml } from './utils.js';
 import { validateDeposit } from './validation.js';
-import { openScanner } from './scanner.js';
+
 import { enqueueOfflineDeposit, getOfflineDeposits, removeOfflineDeposit } from './db-offline.js';
 
 export async function render(root, state) {
