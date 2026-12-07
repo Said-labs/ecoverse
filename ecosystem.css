@@ -1,0 +1,44 @@
+/* ECOVERSE ecosystem.css — desain ramah lansia & anak: huruf besar, tombol besar, kontras tinggi */
+.eco { --eco-green:#0b7a3e; --eco-dark:#064d27; --eco-sun:#ffb703; --eco-ink:#1b1f1d; --eco-soft:#e9f7ef;
+  max-width: 720px; margin: 0 auto; font-size: 1.125rem; line-height: 1.55; color: var(--eco-ink); }
+html.eco-large .eco { font-size: 1.4rem; }
+.eco h1 { font-size: 1.8em; margin: .2em 0; }
+.eco-hello { display:flex; align-items:center; gap:.75rem; justify-content:space-between; flex-wrap:wrap; }
+.eco-mascot { font-size: 3rem; line-height:1; }
+.eco-balance { background: linear-gradient(135deg,var(--eco-green),var(--eco-dark)); color:#fff; border-radius:24px;
+  padding:1.25rem 1.5rem; margin:1rem 0; box-shadow:0 6px 18px rgba(6,77,39,.25); }
+.eco-balance small { opacity:.9; font-size:.95em; }
+.eco-balance .eco-amount { font-size: 2.4em; font-weight: 800; letter-spacing:-.5px; }
+.eco-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; margin-top:.75rem; }
+.eco-stat { background:rgba(255,255,255,.14); border-radius:16px; padding:.6rem .9rem; }
+.eco-stat strong { display:block; font-size:1.3em; }
+.eco-progress { background:var(--eco-soft); border:2px solid var(--eco-green); border-radius:20px; padding:1rem 1.25rem; margin:1rem 0; }
+.eco-bar { height:22px; background:#d6e9dd; border-radius:999px; overflow:hidden; margin:.5rem 0; }
+.eco-bar > span { display:block; height:100%; background:linear-gradient(90deg,var(--eco-sun),#f77f00); border-radius:999px; transition:width .6s; }
+.eco-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin:1rem 0; }
+.eco-big { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; min-height:128px;
+  padding:1rem; border:3px solid var(--eco-green); border-radius:24px; background:#fff; color:var(--eco-dark);
+  font: inherit; font-weight:800; font-size:1.15em; text-align:center; text-decoration:none; cursor:pointer; }
+.eco-big .eco-ico { font-size:2.6rem; line-height:1; }
+.eco-big:hover, .eco-big:focus-visible { background:var(--eco-soft); outline:4px solid var(--eco-sun); outline-offset:2px; }
+.eco-big:active { transform: scale(.97); }
+.eco-card-id { text-align:center; border:4px dashed var(--eco-green); border-radius:24px; padding:1.25rem; margin:.5rem 0; background:#fff; }
+.eco-code { font-size:2.6em; font-weight:800; letter-spacing:.12em; color:var(--eco-dark); font-variant-numeric:tabular-nums; }
+.eco-reward { display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding:.9rem 0; border-bottom:2px solid var(--eco-soft); }
+.eco-reward .btn, .eco .btn { min-height:52px; font-size:1em; padding:.6rem 1.2rem; border-radius:14px; }
+.eco-voucher { font-size:2em; font-weight:800; text-align:center; letter-spacing:.1em; background:var(--eco-soft); border-radius:16px; padding:1rem; }
+.eco-tools { display:flex; gap:.5rem; flex-wrap:wrap; }
+.eco :focus-visible { outline:4px solid var(--eco-sun); outline-offset:2px; }
+@media (max-width:420px){ .eco-grid{ gap:.6rem; } .eco-big{ min-height:112px; font-size:1.05em; } }
+@media (prefers-reduced-motion:reduce){ .eco-bar > span{ transition:none; } }
+@media print { .eco-tools, .eco-grid, nav, header { display:none !important; } .eco-card-id { border-style:solid; } }
+.cert { border:4px double #064d27; padding:1.5rem; text-align:center; }
+@media print { body * { visibility:hidden; } .cert, .cert * { visibility:visible; } .cert { position:absolute; inset:0; margin:1cm; } }
+.bottom-nav { display:none; }
+@media (max-width:768px){ .bottom-nav { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff; border-top:3px solid #0b7a3e; padding-bottom:env(safe-area-inset-bottom); }
+  .bottom-nav a { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:.5rem .2rem; min-height:60px; font-size:.78rem; font-weight:700; color:#064d27; text-decoration:none; }
+  .bottom-nav a span { font-size:1.5rem; line-height:1; } .bottom-nav a.is-active { background:#e9f7ef; box-shadow:inset 0 4px 0 #ffb703; }
+  #app-shell:not([hidden]) ~ #main-spacer, body { padding-bottom:70px; } }
+#app-shell[hidden] ~ #bottom-nav { display:none; }
+#global-error { position:fixed; top:0; left:0; right:0; z-index:100; margin:0; padding:.8rem 1rem; }
+@media print { .bottom-nav, #global-error { display:none !important; } }

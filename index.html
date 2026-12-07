@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#059669">
+  <title>ECOVERSE — Platform Ekonomi Sirkular</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./variables.css">
+  <link rel="stylesheet" href="./layout.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./ecosystem.css">
+</head>
+<body>
+
+  <!-- AUTH: Login / Register -->
+  <section id="auth-view" class="auth-view" hidden>
+    <div class="auth-card">
+      <div class="brand brand-lg"><span class="brand-mark" aria-hidden="true">E</span><span class="brand-name">ECOVERSE</span></div>
+      <p class="auth-tagline">Ubah sampah menjadi aset ekonomi yang terukur.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-active" id="tab-login" role="tab" data-auth-tab="login">Masuk</button>
+        <button type="button" class="tab" id="tab-register" role="tab" data-auth-tab="register">Daftar</button>
+      </div>
+      <form id="login-form" class="form" autocomplete="on" novalidate>
+        <label class="field"><span>Email</span><input type="email" id="login-email" name="email" required autocomplete="email"></label>
+        <label class="field"><span>Kata sandi</span><input type="password" id="login-password" name="password" required autocomplete="current-password"></label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Masuk</button>
+      </form>
+      <form id="register-form" class="form" autocomplete="on" hidden novalidate>
+        <label class="field"><span>Nama lengkap</span><input type="text" id="register-name" name="full_name" required autocomplete="name"></label>
+        <label class="field"><span>Email</span><input type="email" id="register-email" name="email" required autocomplete="email"></label>
+        <label class="field"><span>Kata sandi (min. 8 karakter)</span><input type="password" id="register-password" name="password" required minlength="8" autocomplete="new-password"></label>
+        <p class="form-error" id="register-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="register-submit">Buat akun</button>
+      </form>
+      <p class="auth-config-warning" id="config-warning" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <!-- WORKSPACE SETUP: shown after login when the user has no organization yet -->
+  <section id="setup-view" class="auth-view" hidden>
+    <div class="auth-card">
+      <div class="brand brand-lg"><span class="brand-mark" aria-hidden="true">E</span><span class="brand-name">ECOVERSE</span></div>
+      <h1 class="auth-title">Siapkan workspace</h1>
+      <p class="auth-tagline">Anda belum tergabung di organisasi mana pun. Buat organisasi baru atau minta manajer organisasi menambahkan Anda.</p>
+      <form id="setup-form" class="form" novalidate>
+        <label class="field"><span>Nama organisasi / bank sampah</span><input type="text" id="setup-org" required></label>
+        <label class="field"><span>Nama Anda</span><input type="text" id="setup-name" required></label>
+        <label class="field"><span>Nama cabang pertama</span><input type="text" id="setup-facility" placeholder="Cabang Utama"></label>
+        <p class="form-error" id="setup-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="setup-submit">Buat workspace</button>
+        <button type="button" class="btn btn-ghost btn-block" id="setup-logout">Keluar</button>
+      </form>
+      <hr>
+      <h2 class="auth-title">Gabung dengan kode undangan</h2>
+      <p class="auth-tagline">Warga atau pembeli: minta kode ke pengelola TPS.</p>
+      <form id="join-form" class="form" novalidate>
+        <label class="field"><span>Kode undangan</span><input type="text" id="join-code" autocomplete="off" required></label>
+        <label class="field"><span>Saya adalah</span><select id="join-role"><option value="customer">Warga / Nasabah</option><option value="buyer">Pembeli Industri B2B</option></select></label>
+        <label class="field"><span>Nama lengkap / perusahaan</span><input type="text" id="join-name" required></label>
+        <div class="form-row"><label class="field"><span>RT</span><input type="text" id="join-rt" inputmode="numeric"></label><label class="field"><span>RW</span><input type="text" id="join-rw" inputmode="numeric"></label></div>
+        <p class="form-error" id="join-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="join-submit">Gabung</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi utama">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">E</span><span class="brand-name">ECOVERSE</span></div>
+      <nav class="nav" id="nav-menu">
+        <a href="#/home" class="nav-link" data-route="home">Beranda</a>
+        <a href="#/dashboard" class="nav-link" data-route="dashboard">Dasbor</a>
+        <a href="#/customers" class="nav-link" data-route="customers">Nasabah</a>
+        <a href="#/materials" class="nav-link" data-route="materials">Material &amp; Harga</a>
+        <a href="#/deposits" class="nav-link" data-route="deposits">Setoran Sampah</a>
+        <a href="#/transactions" class="nav-link" data-route="transactions">Transaksi</a>
+        <a href="#/wallet" class="nav-link" data-route="wallet">Dompet &amp; Buku Besar</a>
+        <a href="#/inventory" class="nav-link" data-route="inventory">Inventaris</a>
+        <a href="#/sales" class="nav-link" data-route="sales">Penjualan</a>
+        <a href="#/reports" class="nav-link" data-route="reports">Laporan</a>
+        <a href="#/pickups" class="nav-link" data-route="pickups">Penjemputan</a>
+        <a href="#/coach" class="nav-link" data-route="coach">Pelatih Pilah</a>
+        <a href="#/league" class="nav-link" data-route="league">Liga RT/RW</a>
+        <a href="#/b2b" class="nav-link" data-route="b2b">Marketplace B2B</a>
+        <a href="#/invite" class="nav-link" data-route="invite">Undangan &amp; Mitra</a>
+        <a href="#/settings" class="nav-link" data-route="settings">Pengaturan</a>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <h1 class="page-title" id="page-title">Dasbor</h1>
+        <div class="topbar-actions">
+          <span class="sync-badge" id="sync-badge" hidden></span>
+          <span class="net-badge" id="net-badge">Online</span>
+          <label class="select-wrap"><span class="sr-only">Organisasi</span><select id="org-select"></select></label>
+          <label class="select-wrap"><span class="sr-only">Cabang</span><select id="branch-select"></select></label>
+          <div class="user-menu">
+            <button type="button" class="user-btn" id="user-btn" aria-haspopup="true" aria-expanded="false">
+              <span class="avatar" id="user-avatar">?</span>
+              <span class="user-meta"><strong id="user-name">—</strong><small id="user-role">—</small></span>
+            </button>
+            <div class="user-dropdown" id="user-dropdown" hidden>
+              <button type="button" class="dropdown-item" id="logout-btn">Keluar</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-container" class="modal-container" hidden></div>
+
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Menu utama"></nav>
+  <div id="global-error" class="notice notice-warning" role="alert" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
